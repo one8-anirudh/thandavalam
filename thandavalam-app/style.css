@@ -1,0 +1,1119 @@
+:root {
+  --bg: #faf7f2;
+  --surface: #ffffff;
+  --primary: #163026;      /* Banana leaf deep green */
+  --primary-light: #23493a;
+  --accent: #d97706;       /* Filter kaapi brass / turmeric */
+  --accent-hover: #b45309;
+  --text: #1c1917;
+  --muted: #57534e;
+  --border: #e7e2d8;
+  --veg: #15803d;
+  --nonveg: #b91c1c;
+  --radius: 14px;
+  --shadow: 0 10px 25px -5px rgba(22, 48, 38, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.tamil-tag {
+  font-family: 'Noto Sans Tamil', sans-serif;
+  font-size: 0.9rem;
+  color: #fbbf24;
+  font-weight: 500;
+  margin-left: 6px;
+}
+
+.container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* Navbar */
+/* Force navbar items onto one row with links/cart on the far right */
+/* Navbar layout: big logo with title right beside it, links & cart on the right */
+/* Restrict the track title image to be small & fit inside the navbar */
+.brand-title-image {
+  height: 32px !important;  /* Make it tiny to fit beautifully on one line */
+  width: auto !important;   /* Preserve wide track aspect ratio */
+  object-fit: contain;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}
+
+/* Ensure the navbar wrapper doesn't wrap or get huge */
+/* ==========================================================================
+   FIXED NAVBAR (SINGLE ROW FORCED ON EVERY VIEW)
+   ========================================================================== */
+
+.navbar {
+  background: var(--primary, #0c2317); /* Matches your deep green/dark theme */
+  color: #fff;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Ensure the wrapper container is strictly row-based and does not warp or wrap */
+.navbar .nav-content {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 8px 16px !important; /* Compact padding keeps it on one row */
+}
+
+/* Force branding items side-by-side */
+.navbar .brand {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 12px !important;
+  flex-shrink: 0 !important;
+}
+
+/* Hard constraints on the circular traffic-signal logo */
+/* Enlarged circular logo */
+.brand-logo {
+  width: 76px !important;
+  height: 76px !important;
+  object-fit: cover;
+  border-radius: 50%;
+  border: 2px solid #facc15;
+  background-color: #000000;
+  flex-shrink: 0;
+}
+
+/* Enlarged track-built THANDAVALAM title (kept safe from wrapping) */
+.brand-title-image {
+  height: 54px !important;
+  width: auto !important;
+  max-width: 380px !important;
+  object-fit: contain;
+  mix-blend-mode: screen;
+  flex-shrink: 0;
+  filter: drop-shadow(0 0 6px rgba(250, 204, 21, 0.2));
+}
+
+/* Keep the single-row layout intact with the larger brand */
+.navbar .brand {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  gap: 16px !important;
+  flex-shrink: 0 !important;
+}
+
+.navbar .nav-content {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  justify-content: space-between !important;
+  align-items: center !important;
+  width: 100% !important;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 10px 20px !important;
+}
+
+/* Force links and cart on the far right */
+.navbar .nav-links {
+  display: flex !important;
+  flex-direction: row !important;
+  flex-wrap: nowrap !important;
+  align-items: center !important;
+  gap: 20px !important; /* Visual spacing between items */
+  margin-left: auto !important;
+}
+
+.navbar .nav-links a {
+  color: #e2e8f0;
+  text-decoration: none;
+  font-size: 0.95rem;
+  font-weight: 500;
+  white-space: nowrap; /* Prevent "Trackside Stories" from breaking into two rows */
+  transition: color 0.2s ease;
+}
+
+.navbar .nav-links a:hover {
+  color: #facc15; /* Yellow warning signal glow on hover */
+}
+
+/* Compact Bag Button Styling */
+.cart-btn {
+  background: #f59e0b;
+  color: #000;
+  border: none;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  cursor: pointer;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.cart-btn:hover {
+  background: var(--accent-hover);
+  transform: translateY(-1px);
+}
+
+.cart-badge {
+  background: var(--primary);
+  color: #fff;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+}
+
+/* Hero & Locator */
+.hero {
+  background: linear-gradient(135deg, #163026 0%, #1f4234 100%);
+  color: #fff;
+  padding: 48px 0 60px;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 0.85fr;
+  gap: 36px;
+  align-items: center;
+}
+
+.pill {
+  display: inline-block;
+  background: rgba(251, 191, 36, 0.18);
+  color: #fbbf24;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 14px;
+}
+
+.pill.dark {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.hero-text h2 {
+  font-size: 2.25rem;
+  line-height: 1.2;
+  margin-bottom: 14px;
+  font-weight: 800;
+}
+
+.hero-text > p {
+  color: #d1fae5;
+  margin-bottom: 24px;
+  max-width: 600px;
+}
+
+.locator-card {
+  background: var(--surface);
+  color: var(--text);
+  padding: 20px;
+  border-radius: var(--radius);
+  box-shadow: 0 20px 35px rgba(0,0,0,0.2);
+}
+
+.locator-tabs {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 10px;
+}
+
+.tab-btn {
+  background: transparent;
+  border: none;
+  font-weight: 700;
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding: 6px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tab-btn.active {
+  background: #ecfdf5;
+  color: var(--primary);
+}
+
+.locator-body {
+  display: grid;
+  grid-template-columns: 1.4fr 0.9fr auto;
+  gap: 12px;
+  align-items: end;
+}
+
+.input-group label {
+  display: block;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.input-group select,
+.input-group input {
+  width: 100%;
+  padding: 11px 12px;
+  border: 1.5px solid var(--border);
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  font-weight: 600;
+}
+
+.primary-btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 12px 18px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.primary-btn:hover {
+  background: var(--accent-hover);
+}
+
+.full-width {
+  width: 100%;
+}
+
+.live-status {
+  margin-top: 12px;
+  font-size: 0.82rem;
+  color: var(--primary);
+}
+
+/* Ticket Preview Card */
+.ticket-preview {
+  background: #fffbeb;
+  color: var(--text);
+  border-radius: var(--radius);
+  padding: 22px;
+  border: 2px dashed #d97706;
+}
+
+.ticket-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 800;
+  color: #92400e;
+  margin-bottom: 18px;
+}
+
+.status-dot {
+  background: #dcfce7;
+  color: #15803d;
+  padding: 2px 8px;
+  border-radius: 999px;
+}
+
+.ticket-route {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 14px 0;
+  border-top: 1px solid #fde68a;
+  border-bottom: 1px solid #fde68a;
+}
+
+.ticket-route small {
+  display: block;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.ticket-route strong {
+  font-size: 1.25rem;
+}
+
+.track-line {
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.ticket-meta {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-top: 16px;
+  font-size: 0.8rem;
+}
+
+.ticket-meta span {
+  display: block;
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+/* Sections & Menu Grid */
+.section {
+  padding: 52px 20px;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin-bottom: 28px;
+}
+
+.section-header h3 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.section-header p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
+.filter-pills {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  font-size: 0.82rem;
+  cursor: pointer;
+}
+
+.filter-btn.active {
+  background: var(--primary);
+  color: #fff;
+  border-color: var(--primary);
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 22px;
+}
+
+.food-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease;
+}
+
+.food-card:hover {
+  transform: translateY(-4px);
+}
+
+.food-banner {
+  position: relative;
+  width: 100%;
+  height: 185px;          /* Locks all card banners to one clean, uniform height */
+  overflow: hidden;       /* Prevents tall images from pushing the title & price out */
+  background: #123326;    /* Matches your dark green card theme when images load */
+  border-radius: 14px 14px 0 0;
+}
+
+.food-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;      /* Fits & centers the dish cleanly without stretching */
+  object-position: center;
+  display: block;
+} 
+
+/* Inline Quantity Stepper on Menu Cards */
+.card-stepper {
+  display: inline-flex;
+  align-items: center;
+  background: var(--primary);
+  color: #fff;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1.5px solid var(--primary);
+}
+
+.card-stepper button {
+  background: transparent;
+  color: #fff;
+  border: none;
+  width: 30px;
+  height: 30px;
+  font-size: 1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background 0.15s ease;
+}
+
+.card-stepper button:hover {
+  background: var(--primary-light);
+}
+
+.card-stepper span {
+  padding: 0 10px;
+  font-weight: 800;
+  font-size: 0.9rem;
+  min-width: 28px;
+  text-align: center;
+}
+.diet-badge {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #fff;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+}
+
+.dot.veg { background: var(--veg); }
+.dot.nonveg { background: var(--nonveg); }
+
+.kitchen-tag {
+  position: absolute;
+  bottom: 10px;
+  right: 12px;
+  background: rgba(22, 48, 38, 0.88);
+  color: #fff;
+  font-size: 0.7rem;
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.food-body {
+  padding: 16px;
+}
+
+.food-title {
+  font-size: 1.05rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.food-desc {
+  font-size: 0.83rem;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+.food-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 12px;
+  border-top: 1px solid var(--border);
+}
+
+.price {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.add-btn {
+  background: #ecfdf5;
+  color: var(--primary);
+  border: 1.5px solid var(--primary);
+  padding: 6px 14px;
+  border-radius: 8px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.add-btn:hover {
+  background: var(--primary);
+  color: #fff;
+}
+
+/* Trackside Stories */
+.stories-wrapper {
+  background: #f3eee4;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+.stories-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 22px;
+}
+
+.story-card {
+  background: var(--surface);
+  padding: 22px;
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.story-station {
+  font-size: 0.75rem;
+  font-weight: 800;
+  color: var(--accent);
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+}
+
+.story-card h4 {
+  font-size: 1.15rem;
+  margin: 8px 0;
+  color: var(--primary);
+}
+
+.story-excerpt {
+  font-size: 0.88rem;
+  color: var(--muted);
+  margin-bottom: 16px;
+}
+
+.read-story-btn {
+  background: none;
+  border: none;
+  color: var(--primary);
+  font-weight: 800;
+  font-size: 0.85rem;
+  cursor: pointer;
+  text-align: left;
+}
+
+/* Drawers & Modals */
+.hidden { display: none !important; }
+
+.drawer-overlay, .modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.55);
+  z-index: 100;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.modal-overlay {
+  justify-content: center;
+  align-items: center;
+  padding: 16px;
+}
+
+.cart-drawer {
+  background: var(--surface);
+  width: 100%;
+  max-width: 420px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 20px;
+}
+
+.modal-card {
+  background: var(--surface);
+  width: 100%;
+  max-width: 440px;
+  border-radius: var(--radius);
+  padding: 24px;
+  box-shadow: 0 25px 50px rgba(0,0,0,0.25);
+}
+
+.story-reader {
+  max-width: 580px;
+}
+
+.drawer-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.close-btn {
+  background: #f5f5f4;
+  border: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.delivery-banner {
+  background: #ecfdf5;
+  color: var(--primary);
+  padding: 10px 12px;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  margin: 14px 0;
+}
+
+.cart-items {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cart-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+}
+
+.qty-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.qty-controls button {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background: #fff;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.cart-footer {
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+}
+
+.bill-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+  margin-bottom: 6px;
+}
+
+.bill-row.total {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--primary);
+  margin: 10px 0 14px;
+}
+
+/* UPI Box */
+.upi-sub {
+  font-size: 0.84rem;
+  color: var(--muted);
+  margin: 10px 0 14px;
+}
+
+.qr-box {
+  background: #faf7f2;
+  border: 1.5px dashed var(--accent);
+  border-radius: 12px;
+  padding: 16px;
+  text-align: center;
+  margin-bottom: 14px;
+}
+
+.qr-svg {
+  width: 140px;
+  height: 140px;
+  margin: 0 auto 8px;
+  display: block;
+}
+
+.upi-id-tag {
+  display: block;
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.upi-amount-display {
+  margin-top: 6px;
+  font-size: 1.15rem;
+  color: var(--primary);
+}
+
+.upi-apps {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.upi-app-chip {
+  padding: 8px;
+  border: 1.5px solid var(--border);
+  background: #fff;
+  border-radius: 8px;
+  font-weight: 700;
+  font-size: 0.8rem;
+  cursor: pointer;
+}
+
+.upi-app-chip.active {
+  border-color: var(--primary);
+  background: #ecfdf5;
+  color: var(--primary);
+}
+
+.success-box {
+  text-align: center;
+  padding: 16px 0;
+}
+
+.check-circle {
+  width: 56px;
+  height: 56px;
+  background: #15803d;
+  color: #fff;
+  border-radius: 50%;
+  font-size: 1.8rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 12px;
+}
+
+.otp-badge {
+  background: #fef3c7;
+  color: #92400e;
+  padding: 10px;
+  border-radius: 8px;
+  margin: 12px 0;
+  font-size: 1rem;
+}
+
+.story-meta {
+  font-size: 0.8rem;
+  color: var(--muted);
+  margin: 6px 0 14px;
+}
+
+.story-body p {
+  margin-bottom: 12px;
+  font-size: 0.94rem;
+}
+
+/* Footer */
+.footer {
+  background: var(--primary);
+  color: #cbd5e1;
+  padding: 32px 0;
+}
+
+.footer-content {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+}
+
+.footer h4 {
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.footer-badges {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.78rem;
+}
+
+.footer-badges span {
+  background: rgba(255,255,255,0.08);
+  padding: 6px 12px;
+  border-radius: 999px;
+}
+
+@media (max-width: 860px) {
+  .hero-grid, .locator-body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Full-page fixed background watermark */
+body {
+  position: relative;
+}
+
+/* Watermark: one layer above the green page background, below all text & cards */
+body {
+  position: relative;
+}
+
+.hero {
+  position: relative;
+  overflow: hidden;
+}
+
+.hero::before,
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("images/logo.png");
+  background-repeat: no-repeat;
+  background-position: center 54%;
+  background-size: min(72vw, 900px);
+  opacity: 0.16;
+  mix-blend-mode: screen;
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Keep all actual page content above the watermark layer */
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+.hero > *,
+section > *,
+main > *,
+footer > * {
+  position: relative;
+  z-index: 2;
+}
+
+/* Make card banner clickable */
+.food-banner {
+  cursor: pointer;
+}
+
+.food-banner::after {
+  content: "🔍 View Nutrition";
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  background: rgba(15, 23, 20, 0.85);
+  color: #f8fafc;
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 4px 9px;
+  border-radius: 6px;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.food-banner:hover::after {
+  opacity: 1;
+}
+
+/* Dish Detail Lightbox Modal */
+.dish-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.82);
+  backdrop-filter: blur(4px);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 9999;
+}
+
+.dish-modal-overlay.open {
+  display: flex;
+}
+
+.dish-modal-card {
+  position: relative;
+  background: #141716;
+  border: 1px solid #2b332f;
+  border-radius: 18px;
+  max-width: 540px;
+  width: 100%;
+  max-height: 90vh;
+  overflow-y: auto;
+  color: #f3f4f6;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+}
+
+.dish-modal-close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(0, 0, 0, 0.7);
+  color: #ffffff;
+  font-size: 1.4rem;
+  line-height: 1;
+  cursor: pointer;
+  z-index: 2;
+}
+
+.dish-modal-img-wrap {
+  width: 100%;
+  max-height: 320px;
+  background: #0b0e0d;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-bottom: 1px solid #262e2a;
+}
+
+.dish-modal-img-wrap img {
+  width: 100%;
+  max-height: 320px;
+  object-fit: contain; /* Shows 100% of the full image without cropping */
+  display: block;
+}
+
+.dish-modal-body {
+  padding: 20px 22px 22px;
+}
+
+.dish-modal-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+  font-size: 0.8rem;
+}
+
+.dish-modal-badge {
+  background: #1b3a2b;
+  color: #4ade80;
+  padding: 3px 9px;
+  border-radius: 6px;
+  font-weight: 700;
+}
+
+.dish-modal-kitchen {
+  color: #9ca3af;
+}
+
+.dish-modal-body h3 {
+  font-size: 1.3rem;
+  color: #facc15;
+  margin: 0 0 8px;
+}
+
+.dish-modal-body p {
+  font-size: 0.92rem;
+  color: #d1d5db;
+  line-height: 1.5;
+  margin: 0 0 16px;
+}
+
+.nutrition-panel {
+  background: #1b221f;
+  border: 1px solid #2b3832;
+  border-radius: 12px;
+  padding: 14px;
+  margin-bottom: 18px;
+}
+
+.nutrition-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 0.85rem;
+  color: #cbd5e1;
+}
+
+.calorie-pill {
+  background: #f59e0b;
+  color: #111827;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 0.85rem;
+}
+
+.nutrition-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.nutrient-box {
+  background: #131816;
+  border: 1px solid #27302c;
+  border-radius: 8px;
+  padding: 8px 6px;
+  text-align: center;
+}
+
+.nutrient-label {
+  display: block;
+  font-size: 0.72rem;
+  color: #9ca3af;
+  margin-bottom: 3px;
+}
+
+.nutrient-box strong {
+  font-size: 0.92rem;
+  color: #f8fafc;
+}
+
+.dish-modal-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid #262e2a;
+  padding-top: 14px;
+}
+
+.dish-modal-price {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #ffffff;
+}

@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Thandavalam (தண்டவாளம்) | Authentic Tamil Nadu Train Food Delivery</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Tamil:wght@500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation -->
+  <header class="navbar">
+    <div class="container nav-content">
+      <div class="brand">
+        <!-- Circular Traffic Logo -->
+        <img src="images/logo.png" alt="Thandavalam Logo" class="brand-logo" />
+        <!-- Track-built Brand Name -->
+        <img src="images/title-track.png" alt="THANDAVALAM" class="brand-title-image" />
+      </div>
+
+      <nav class="nav-links">
+        <a href="#order-section">Station Menus</a>
+        <a href="#stories-section">Trackside Stories</a>
+        <button class="cart-btn" id="openCartBtn">
+          🛒 Cart <span class="cart-badge" id="cartCount">0</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero & Live Train / PNR Locator -->
+  <section class="hero">
+    <div class="container hero-grid">
+      <div class="hero-text">
+        <span class="pill">Serving 12+ Junctions Across Tamil Nadu</span>
+        <h2>Hot banana-leaf meals &amp; filter kaapi, delivered right to your berth.</h2>
+        <p>From Madurai’s late-night Kari Dosa to Tirunelveli’s warm Iruttu Kadai style Halwa—pre-order fresh regional specialties timed to your train’s exact halt.</p>
+
+        <!-- Train / Station Finder Widget -->
+        <div class="locator-card">
+          <div class="locator-tabs">
+            <button class="tab-btn active" data-mode="station">Select Boarding/Halt Station</button>
+            <button class="tab-btn" data-mode="pnr">Quick PNR / Train Lookup</button>
+          </div>
+
+          <div id="stationMode" class="locator-body">
+            <div class="input-group">
+              <label for="stationSelect">Upcoming Tamil Nadu Junction</label>
+              <select id="stationSelect">
+                <option value="MAS">Chennai Central (MAS) — Halt: 15 mins</option>
+                <option value="MDU">Madurai Junction (MDU) — Halt: 10 mins</option>
+                <option value="TPJ">Tiruchirappalli Jn (TPJ) — Halt: 10 mins</option>
+                <option value="CBE">Coimbatore Junction (CBE) — Halt: 10 mins</option>
+                <option value="TEN">Tirunelveli Junction (TEN) — Halt: 10 mins</option>
+                <option value="SA">Salem Junction (SA) — Halt: 5 mins</option>
+                <option value="RMM">Rameswaram (RMM) — Pamban Route</option>
+                <option value="CAPE">Kanyakumari (CAPE) — Southern Tip</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="coachSeat">Coach &amp; Berth</label>
+              <input type="text" id="coachSeat" placeholder="e.g., B2 - 42 (Lower)" value="B2 - 42" />
+            </div>
+            <button class="primary-btn" id="findFoodBtn">Explore Station Kitchens</button>
+          </div>
+
+          <div id="pnrMode" class="locator-body hidden">
+            <div class="input-group">
+              <label for="pnrInput">10-Digit PNR or Train Number</label>
+              <input type="text" id="pnrInput" maxlength="10" placeholder="Try 12637 (Pandian Exp) or 4521890341" />
+            </div>
+            <button class="primary-btn" id="fetchPnrBtn">Fetch Live Route</button>
+          </div>
+          <p class="live-status" id="liveStatus">🟢 Kitchens open at <strong>Chennai Central (MAS)</strong> • Order at least 35 mins before arrival.</p>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="ticket-preview">
+          <div class="ticket-header">
+            <span>SOUTHERN RAILWAY • E-CATERING PASS</span>
+            <span class="status-dot">ON TIME</span>
+          </div>
+          <div class="ticket-route">
+            <div>
+              <small>ORIGIN</small>
+              <strong>MS / MAS</strong>
+            </div>
+            <div class="track-line">━━━ 🚆 ━━━</div>
+            <div>
+              <small>DESTINATION</small>
+              <strong>MDU / TEN</strong>
+            </div>
+          </div>
+          <div class="ticket-meta">
+            <div><span>Train</span><strong>12637 Pandian SF Exp</strong></div>
+            <div><span>Platform</span><strong>PF 4 • Coach B2</strong></div>
+            <div><span>Guarantee</span><strong>100% Hot Seal</strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Station Menu Explorer -->
+  <main class="container section" id="order-section">
+    <div class="section-header">
+      <div>
+        <h3 id="currentStationHeading">Station Specials: Chennai Central (MAS)</h3>
+        <p id="currentStationSub">Curated FSSAI-certified heritage restaurants within 1.5 km of the platform.</p>
+      </div>
+
+      <div class="filter-pills">
+        <button class="filter-btn active" data-filter="all">All Items</button>
+        <button class="filter-btn" data-filter="veg">Pure Veg</button>
+        <button class="filter-btn" data-filter="nonveg">Non-Veg</button>
+        <button class="filter-btn" data-filter="sweets">Sweets &amp; Kaapi</button>
+      </div>
+    </div>
+
+    <div class="menu-grid" id="menuGrid">
+      <!-- Dynamically populated by app.js -->
+    </div>
+  </main>
+
+  <!-- Trackside Stories Section -->
+  <section class="stories-wrapper" id="stories-section">
+    <div class="container section">
+      <div class="section-header">
+        <div>
+          <span class="pill dark">தண்டவாளக் கதைகள் • Trackside Chronicles</span>
+          <h3>Stories From the Tracks of Tamil Nadu</h3>
+          <p>Every junction has a whistle, a memory, and a signature aroma.</p>
+        </div>
+      </div>
+
+      <div class="stories-grid" id="storiesGrid">
+        <!-- Dynamically populated by app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div>
+        <h4>THANDAVALAM (தண்டவாளம்)</h4>
+        <p>Crafted for travellers on Southern Railway routes across Tamil Nadu. Freshness sealed before the guard waves the green flag.</p>
+      </div>
+      <div class="footer-badges">
+        <span>FSSAI Certified Partners</span>
+        <span>Zero-Spill Eco Packaging</span>
+        <span>Instant UPI &amp; Refund Support</span>
+      </div>
+    </div>
+
+    <!-- Founder Credits Bar -->
+    <div class="container footer-credits">
+      <p>Founded &amp; Engineered by <strong>Anirudh</strong> &amp; <strong>Adhavan &amp; Palsamy</strong> • Made with ♥, from Tamilnadu</p>
+      <small>© 2026 Thandavalam Rail Kitchens. All rights reserved.</small>
+    </div>
+  </footer>
+
+  <!-- Slide-over Cart & UPI Checkout Drawer -->
+  <div class="drawer-overlay hidden" id="cartOverlay">
+    <div class="cart-drawer">
+      <div class="drawer-header">
+        <h3>Your Berth Order</h3>
+        <button class="close-btn" id="closeCartBtn">✕</button>
+      </div>
+
+      <div class="delivery-banner" id="drawerDeliveryInfo">
+        Delivering to <strong>Chennai Central (MAS)</strong> • Coach <strong>B2 - 42</strong>
+      </div>
+
+      <div class="cart-items" id="cartItemsContainer">
+        <!-- Cart items injected here -->
+      </div>
+
+      <div class="cart-footer" id="cartFooter">
+        <div class="bill-row"><span>Item Total</span><span id="subtotalAmt">₹0</span></div>
+        <div class="bill-row"><span>Platform Packaging &amp; Handling</span><span>₹15</span></div>
+        <div class="bill-row total"><span>To Pay</span><span id="totalAmt">₹0</span></div>
+        <button class="primary-btn full-width" id="proceedUpiBtn">Proceed to UPI Payment</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- UPI Payment Modal -->
+  <div class="modal-overlay hidden" id="upiModal">
+    <div class="modal-card">
+      <div class="drawer-header">
+        <h3>Instant UPI Checkout</h3>
+        <button class="close-btn" id="closeUpiBtn">✕</button>
+      </div>
+
+      <div id="upiPaymentStep">
+        <p class="upi-sub">Scan QR with any UPI app or enter your UPI ID for instant berth confirmation.</p>
+
+        <div class="qr-box">
+          <!-- Crisp SVG QR Code Representation -->
+          <svg viewBox="0 0 120 120" class="qr-svg" aria-label="Thandavalam UPI QR">
+            <rect width="120" height="120" fill="#ffffff"/>
+            <path d="M10,10 h30 v30 h-30 z M15,15 v20 h20 v-20 z M20,20 h10 v10 h-10 z" fill="#18221e"/>
+            <path d="M80,10 h30 v30 h-30 z M85,15 v20 h20 v-20 z M90,20 h10 v10 h-10 z" fill="#18221e"/>
+            <path d="M10,80 h30 v30 h-30 z M15,85 v20 h20 v-20 z M20,90 h10 v10 h-10 z" fill="#18221e"/>
+            <path d="M50,15 h10 v10 h-10 z M65,25 h10 v15 h-10 z M45,45 h30 v30 h-30 z M52,52 v16 h16 v-16 z M15,50 h20 v10 h-20 z M85,55 h20 v10 h-20 z M50,85 h15 v20 h-15 z M75,80 h10 v15 h-10 z M95,90 h15 v15 h-15 z" fill="#18221e"/>
+          </svg>
+          <span class="upi-id-tag">UPI ID: <strong>thandavalam.rail@okicici</strong></span>
+          <div class="upi-amount-display">Payable: <strong id="upiPayAmount">₹0</strong></div>
+        </div>
+
+        <div class="upi-apps">
+          <button class="upi-app-chip active" type="button">GPay</button>
+          <button class="upi-app-chip" type="button">PhonePe</button>
+          <button class="upi-app-chip" type="button">Paytm</button>
+          <button class="upi-app-chip" type="button">BHIM</button>
+        </div>
+
+        <div class="input-group">
+          <label for="customerUpi">Or Enter Your UPI ID</label>
+          <input type="text" id="customerUpi" placeholder="yourname@okaxis / @ybl" />
+        </div>
+
+        <button class="primary-btn full-width" id="confirmPaymentBtn">Verify &amp; Confirm Order</button>
+      </div>
+
+      <!-- Success State -->
+      <div id="upiSuccessStep" class="success-box hidden">
+        <div class="check-circle">✓</div>
+        <h4>Order Confirmed!</h4>
+        <p id="orderReceiptText"></p>
+        <div class="otp-badge">Delivery PIN: <strong id="deliveryOtp">4829</strong></div>
+        <small>Share this 4-digit PIN with our Thandavalam captain at your coach door.</small>
+        <button class="primary-btn full-width" id="doneOrderBtn" style="margin-top: 1rem;">Track Another Station</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Story Reader Modal -->
+  <div class="modal-overlay hidden" id="storyModal">
+    <div class="modal-card story-reader">
+      <div class="drawer-header">
+        <span class="pill" id="storyStationTag">Station Tale</span>
+        <button class="close-btn" id="closeStoryBtn">✕</button>
+      </div>
+      <h3 id="storyModalTitle"></h3>
+      <p class="story-meta" id="storyModalMeta"></p>
+      <div class="story-body" id="storyModalBody"></div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+
+  <!-- Dish Nutrition & Full-Image Lightbox Modal -->
+  <div id="dishModalOverlay" class="dish-modal-overlay" onclick="closeDishModal(event)">
+    <div class="dish-modal-card" role="dialog" aria-modal="true" aria-labelledby="dishModalTitle">
+      <button type="button" class="dish-modal-close" onclick="closeDishModal(event, true)" aria-label="Close dish details">&times;</button>
+      
+      <div class="dish-modal-img-wrap">
+        <img id="dishModalImg" src="" alt="" onerror="this.onerror=null; this.src='images/logo.png';" />
+      </div>
+
+      <div class="dish-modal-body">
+        <div class="dish-modal-meta">
+          <span id="dishModalBadge" class="dish-modal-badge">PURE VEG</span>
+          <span id="dishModalKitchen" class="dish-modal-kitchen">Kitchen Name</span>
+        </div>
+
+        <h3 id="dishModalTitle">Dish Name</h3>
+        <p id="dishModalDesc">Full dish description goes here.</p>
+
+        <div class="nutrition-panel">
+          <div class="nutrition-header">
+            <span>Nutritional Information (Per Serving)</span>
+            <strong id="dishModalCalories" class="calorie-pill">0 kcal</strong>
+          </div>
+          <div class="nutrition-grid">
+            <div class="nutrient-box">
+              <span class="nutrient-label">Protein</span>
+              <strong id="dishModalProtein">0g</strong>
+            </div>
+            <div class="nutrient-box">
+              <span class="nutrient-label">Carbs</span>
+              <strong id="dishModalCarbs">0g</strong>
+            </div>
+            <div class="nutrient-box">
+              <span class="nutrient-label">Healthy Fats</span>
+              <strong id="dishModalFat">0g</strong>
+            </div>
+            <div class="nutrient-box">
+              <span class="nutrient-label">Dietary Fiber</span>
+              <strong id="dishModalFiber">0g</strong>
+            </div>
+          </div>
+        </div>
+
+        <div class="dish-modal-footer">
+          <span id="dishModalPrice" class="dish-modal-price">₹0</span>
+          <button type="button" id="dishModalAddBtn" class="add-btn">+ Add to Berth</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
+</body>
+</html>
