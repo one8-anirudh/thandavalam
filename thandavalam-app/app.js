@@ -427,6 +427,22 @@ function setupEventListeners() {
   // UPI Modal flow
   document.getElementById("proceedUpiBtn").addEventListener("click", () => {
     cartOverlay.classList.add("hidden");
+
+    // Read the exact payable amount (e.g., "₹125" -> "125")
+    const rawTotal = document.getElementById("totalAmt").textContent.replace(/[^0-9.]/g, "") || "0";
+    document.getElementById("upiPayAmount").textContent = "₹" + rawTotal;
+
+    // Build standard NPCI UPI intent URI with pre-filled amount
+    const upiId = "nivethitharajavel@okhdfcbank";
+    const payeeName = encodeURIComponent("Thandavalam Train Delivery");
+    const upiUri = `upi://pay?pa=${upiId}&pn=${payeeName}&am=${rawTotal}&cu=INR`;
+
+    // Render scannable QR with locked-in amount
+    const qrImg = document.getElementById("dynamicUpiQr");
+    if (qrImg) {
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiUri)}`;
+    }
+
     document.getElementById("upiPaymentStep").classList.remove("hidden");
     document.getElementById("upiSuccessStep").classList.add("hidden");
     document.getElementById("upiModal").classList.remove("hidden");

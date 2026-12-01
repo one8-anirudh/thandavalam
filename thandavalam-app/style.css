@@ -630,7 +630,9 @@ body {
 }
 
 /* Drawers & Modals */
-.hidden { display: none !important; }
+.hidden {
+  display: none !important;
+}
 
 .drawer-overlay, .modal-overlay {
   position: fixed;

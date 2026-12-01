@@ -24,8 +24,7 @@
       <nav class="nav-links">
         <a href="#order-section">Station Menus</a>
         <a href="#stories-section">Trackside Stories</a>
-        <button class="cart-btn" id="openCartBtn">
-          🛒 Cart <span class="cart-badge" id="cartCount">0</span>
+        <button class="cart-btn" id="openCartBtn">🛒 Cart <span id="cartCount">0</span></button>
         <button id="loginNavBtn" class="login-pill" onclick="openLoginModal()">
   👤 Passenger Login
 </button>
@@ -167,21 +166,18 @@
     </div>
   </footer>
 
-  <!-- Slide-over Cart & UPI Checkout Drawer -->
+  <!-- Cart Drawer -->
   <div class="drawer-overlay hidden" id="cartOverlay">
     <div class="cart-drawer">
       <div class="drawer-header">
-        <h3>Your Berth Order</h3>
+        <div>
+          <h3>Your Berth Order</h3>
+          <p class="drawer-sub" id="drawerDeliveryInfo">Delivering to Station • Coach B2 - 42</p>
+        </div>
         <button class="close-btn" id="closeCartBtn">✕</button>
       </div>
 
-      <div class="delivery-banner" id="drawerDeliveryInfo">
-        Delivering to <strong>Chennai Central (MAS)</strong> • Coach <strong>B2 - 42</strong>
-      </div>
-
-      <div class="cart-items" id="cartItemsContainer">
-        <!-- Cart items injected here -->
-      </div>
+      <div class="cart-items" id="cartItemsContainer"></div>
 
       <div class="cart-footer" id="cartFooter">
         <div class="bill-row"><span>Item Total</span><span id="subtotalAmt">₹0</span></div>
@@ -204,17 +200,16 @@
         <p class="upi-sub">Scan QR with any UPI app or enter your UPI ID for instant berth confirmation.</p>
 
         <div class="qr-box">
-          <!-- Crisp SVG QR Code Representation -->
-          <svg viewBox="0 0 120 120" class="qr-svg" aria-label="Thandavalam UPI QR">
-            <rect width="120" height="120" fill="#ffffff"/>
-            <path d="M10,10 h30 v30 h-30 z M15,15 v20 h20 v-20 z M20,20 h10 v10 h-10 z" fill="#18221e"/>
-            <path d="M80,10 h30 v30 h-30 z M85,15 v20 h20 v-20 z M90,20 h10 v10 h-10 z" fill="#18221e"/>
-            <path d="M10,80 h30 v30 h-30 z M15,85 v20 h20 v-20 z M20,90 h10 v10 h-10 z" fill="#18221e"/>
-            <path d="M50,15 h10 v10 h-10 z M65,25 h10 v15 h-10 z M45,45 h30 v30 h-30 z M52,52 v16 h16 v-16 z M15,50 h20 v10 h-20 z M85,55 h20 v10 h-20 z M50,85 h15 v20 h-15 z M75,80 h10 v15 h-10 z M95,90 h15 v15 h-15 z" fill="#18221e"/>
-          </svg>
-          <span class="upi-id-tag">UPI ID: <strong>thandavalam.rail@okicici</strong></span>
-          <div class="upi-amount-display">Payable: <strong id="upiPayAmount">₹0</strong></div>
-        </div>
+            <img
+              id="dynamicUpiQr"
+              src="images/my-upi-qr.png"
+              alt="Thandavalam UPI QR"
+              class="qr-svg"
+              style="width: 160px; height: 160px; object-fit: contain; background: #ffffff; padding: 6px; border-radius: 8px;"
+            />
+            <span class="upi-id-tag">UPI ID: <strong>nivethitharajavel@okhdfcbank</strong></span>
+            <div class="upi-amount-display">Payable: <strong id="upiPayAmount">₹0</strong></div>
+          </div>
 
         <div class="upi-apps">
           <button class="upi-app-chip active" type="button">GPay</button>
@@ -255,8 +250,6 @@
       <div class="story-body" id="storyModalBody"></div>
     </div>
   </div>
-
-  <script src="app.js"></script>
 
   <!-- Dish Nutrition & Full-Image Lightbox Modal -->
   <div id="dishModalOverlay" class="dish-modal-overlay" onclick="closeDishModal(event)">
@@ -309,7 +302,6 @@
     </div>
   </div>
 
-  <script src="app.js"></script>
   <!-- Login Modal -->
 <div id="loginModal" class="modal-backdrop" style="display:none;">
   <div class="modal-box login-box">
@@ -385,5 +377,7 @@
     }
   });
 </script>
+<script src="app.js"></script>
+</body>
 </body>
 </html>

@@ -4,7 +4,7 @@ const path = require("path");
 
 const PORT = 3000;
 const DB_FILE = path.join(__dirname, "users.json");
-const ADMIN_KEY = "thandavalam-admin-2026"; // Change this to your own private password
+const ADMIN_KEY = "thandavalam-admin-2026";
 
 if (!fs.existsSync(DB_FILE)) {
   fs.writeFileSync(DB_FILE, "[]", "utf8");
