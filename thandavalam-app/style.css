@@ -1117,3 +1117,70 @@ footer > * {
   font-weight: 700;
   color: #ffffff;
 }
+
+.login-pill {
+  background: transparent;
+  border: 1px solid #f4b41a;
+  color: #f4b41a;
+  padding: 8px 14px;
+  border-radius: 999px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.75);
+  display: none;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+}
+.modal-close {
+  position: absolute;
+  top: 12px;
+  right: 14px;
+  background: transparent;
+  border: none;
+  color: #f5f5f0;
+  font-size: 1.2rem;
+  cursor: pointer;
+}  
+
+.login-box {
+  background: #10261b;
+  border: 1px solid #264d39;
+  color: #f5f5f0;
+  max-width: 400px;
+  width: 92%;
+  padding: 24px;
+  border-radius: 14px;
+  position: relative;
+}
+.login-box input {
+  width: 100%;
+  padding: 10px 12px;
+  margin: 8px 0;
+  border-radius: 8px;
+  border: 1px solid #2e5c45;
+  background: #0a1912;
+  color: #fff;
+  box-sizing: border-box;
+}
+.primary-btn {
+  width: 100%;
+  padding: 10px;
+  margin-top: 8px;
+  border: none;
+  border-radius: 8px;
+  background: #f4b41a;
+  color: #0d1f16;
+  font-weight: 700;
+  cursor: pointer;
+}
+.status-msg {
+  margin-top: 10px;
+  font-size: 0.85rem;
+  color: #f4b41a;
+}

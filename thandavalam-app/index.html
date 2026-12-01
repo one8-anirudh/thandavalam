@@ -26,7 +26,9 @@
         <a href="#stories-section">Trackside Stories</a>
         <button class="cart-btn" id="openCartBtn">
           🛒 Cart <span class="cart-badge" id="cartCount">0</span>
-        </button>
+        <button id="loginNavBtn" class="login-pill" onclick="openLoginModal()">
+  👤 Passenger Login
+</button>
       </nav>
     </div>
   </header>
@@ -308,7 +310,80 @@
   </div>
 
   <script src="app.js"></script>
-</body>
-</html>
+  <!-- Login Modal -->
+<div id="loginModal" class="modal-backdrop" style="display:none;">
+  <div class="modal-box login-box">
+    <button class="modal-close" onclick="closeLoginModal()">✕</button>
+    <h2>🚆 Passenger Sign In</h2>
+    <p style="font-size:0.9rem; opacity:0.8; margin-bottom:12px;">
+      Sign in with your phone number or email.
+    </p>
+
+    <form onsubmit="submitLogin(event)">
+      <input type="text" id="loginName" placeholder="Full Name" required />
+      <input type="tel" id="loginPhone" placeholder="Phone Number (e.g., 9876543210)" />
+      <input type="email" id="loginEmail" placeholder="Email Address (optional if phone given)" />
+      <button type="submit" class="primary-btn">Login</button>
+    </form>
+    <p id="loginMsg" class="status-msg"></p>
+  </div>
+</div>
+
+<script>
+  function openLoginModal() {
+    document.getElementById("loginModal").style.display = "flex";
+  }
+  function closeLoginModal() {
+    document.getElementById("loginModal").style.display = "none";
+  }
+
+  async function submitLogin(e) {
+    e.preventDefault();
+    const name = document.getElementById("loginName").value.trim();
+    const phone = document.getElementById("loginPhone").value.trim();
+    const email = document.getElementById("loginEmail").value.trim();
+    const msg = document.getElementById("loginMsg");
+
+    if (!phone && !email) {
+      msg.textContent = "Please enter a phone number or an email.";
+      return;
+    }
+
+    const userRecord = {
+      name,
+      phone: phone || "-",
+      email: email || "-",
+      loggedInAt: new Date().toLocaleString("en-IN")
+    };
+
+    try {
+      const res = await fetch("/api/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(userRecord)
+      });
+      const data = await res.json();
+      if (data.success) {
+        localStorage.setItem("thandavalam_user", JSON.stringify(data.user));
+      } else {
+        msg.textContent = data.error || "Login failed.";
+        return;
+      }
+    } catch (_) {
+      // Fallback when running statically on GitHub Pages without Node.js
+      localStorage.setItem("thandavalam_user", JSON.stringify(userRecord));
+    }
+
+    document.getElementById("loginNavBtn").textContent = `👤 ${name}`;
+    closeLoginModal();
+  }
+
+  window.addEventListener("DOMContentLoaded", () => {
+    const saved = JSON.parse(localStorage.getItem("thandavalam_user") || "null");
+    if (saved && saved.name) {
+      document.getElementById("loginNavBtn").textContent = `👤 ${saved.name}`;
+    }
+  });
+</script>
 </body>
 </html>
